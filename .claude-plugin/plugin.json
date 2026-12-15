@@ -1,0 +1,12 @@
+{
+  "name": "posty",
+  "version": "1.0.0",
+  "description": "Plan social content, upload media, review drafts and schedule posts through your connected Posty channels.",
+  "author": {
+    "name": "Posty Social",
+    "url": "https://posty.social"
+  },
+  "homepage": "https://posty.social/mcp",
+  "privacyPolicyUrl": "https://posty.social/privacy",
+  "keywords": ["social-media", "scheduling", "approvals", "content-planning"]
+}

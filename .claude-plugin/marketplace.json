@@ -1,0 +1,17 @@
+{
+  "name": "posty-social",
+  "owner": {
+    "name": "Posty Social"
+  },
+  "metadata": {
+    "description": "Social media planning and publishing tools from Posty Social."
+  },
+  "plugins": [
+    {
+      "name": "posty",
+      "source": "./",
+      "description": "Plan social content, upload media, review drafts and schedule posts through your connected Posty channels.",
+      "category": "productivity"
+    }
+  ]
+}
