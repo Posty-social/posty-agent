@@ -9,6 +9,25 @@ Every post has an effective approval mode: its own `approvalMode`, or the
 workspace default when that is null. The mode decides which statuses a post
 passes through and which members can see it on the way.
 
+## Calling Posty
+
+The steps below use API operation names. For the operations in this table,
+call the MCP tool on the left with a top-level `workspaceId` and a `request`
+object. Set `request.action` to the operation name and put its `path`,
+`query`, `body` and `idempotencyKey` inside `request` when applicable.
+Choose one action per call, even when the action and tool names match.
+
+| MCP tool               | Allowed `request.action` values used here                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `find_posts`           | `list_posts`                                                                                                              |
+| `update_post`          | `set_post_approval_mode`                                                                                                  |
+| `get_reviews`          | `list_post_review_requests`, `list_pending_review_requests`, `get_review_batch`, `list_post_comments`, `get_post_history` |
+| `manage_review`        | `create_post_comment`, `delete_post_comment`, `cancel_post_review_request`                                                |
+| `manage_client_shares` | `create_client_share`, `revoke_client_share`                                                                              |
+
+Other operations keep their own tool names and top-level arguments. REST
+calls follow the API reference without the MCP wrapper.
+
 ## Statuses and who sees them
 
 Workspace members have a visibility of `team` or `client`.

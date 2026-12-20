@@ -10,6 +10,25 @@ number of post content items by id. Attachment only works when the media
 record is `ready` (otherwise `media_not_ready`, 409), so finish all three
 steps before creating or updating a post that references it.
 
+## Calling Posty
+
+The steps below use API operation names. For the operations in this table,
+call the MCP tool on the left with a top-level `workspaceId` and a `request`
+object. Set `request.action` to the operation name and put its `path`,
+`query`, `body` and `idempotencyKey` inside `request` when applicable.
+Choose one action per call, even when the action and tool names match.
+
+| MCP tool              | Allowed `request.action` values used here      |
+| --------------------- | ---------------------------------------------- |
+| `update_post_content` | `replace_post_content_media`                   |
+| `find_media`          | `list_media`, `get_media`, `get_storage_usage` |
+| `upload_media`        | `create_media_upload`, `complete_media_upload` |
+| `update_media`        | `set_media_alt_text`                           |
+| `delete_media`        | `delete_media`                                 |
+
+Other operations keep their own tool names and top-level arguments. REST
+calls follow the API reference without the MCP wrapper.
+
 ## The three steps
 
 1. **Create the record** with `create_media_upload`. Declare the real size
@@ -18,11 +37,14 @@ steps before creating or updating a post that references it.
    ```json
    {
      "workspaceId": "ws_...",
-     "idempotencyKey": "upload-hero-2026-09-21",
-     "body": {
-       "title": "hero.jpg",
-       "contentType": "image/jpeg",
-       "sizeBytes": 482113
+     "request": {
+       "action": "create_media_upload",
+       "idempotencyKey": "upload-hero-2026-09-21",
+       "body": {
+         "title": "hero.jpg",
+         "contentType": "image/jpeg",
+         "sizeBytes": 482113
+       }
      }
    }
    ```

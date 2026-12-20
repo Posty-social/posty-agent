@@ -11,12 +11,31 @@ can arm delivery, depending on the post's approval mode and workspace
 settings. Keep the post in draft while building it, and confirm the user's
 intent before any action that can arm delivery.
 
+## Calling Posty
+
+The steps below use API operation names. For the operations in this table,
+call the MCP tool on the left with a top-level `workspaceId` and a `request`
+object. Set `request.action` to the operation name and put its `path`,
+`query`, `body` and `idempotencyKey` inside `request` when applicable.
+Choose one action per call, even when the action and tool names match.
+
+| MCP tool              | Allowed `request.action` values used here           |
+| --------------------- | --------------------------------------------------- |
+| `find_channels`       | `list_channels`                                     |
+| `update_post`         | `update_post`, `cancel_post_delivery`               |
+| `update_post_content` | `update_post_content`, `replace_post_content_media` |
+| `delete_post`         | `delete_post_content`                               |
+
+Other operations keep their own tool names and top-level arguments. REST
+calls follow the API reference without the MCP wrapper.
+
 ## Workflow
 
 1. **Find the workspace.** Call `list_workspaces`. It returns the user's
    memberships and their current permissions. If more than one workspace
    matches, ask which one; do not guess by name.
-2. **Find the channels.** Call `list_channels` with `query.status: "active"`.
+2. **Find the channels.** Call `find_channels` with
+   `{"workspaceId":"ws_...","request":{"action":"list_channels","query":{"status":"active"}}}`.
    Only `active` channels can receive content. Show the user `provider` and
    `name` and confirm the target set before writing anything.
 3. **Draft the content per channel** within each platform's limits (table
