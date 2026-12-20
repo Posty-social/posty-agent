@@ -10,6 +10,23 @@ drift across the batch: duplicated posts after a retry, times in the wrong
 zone, two posts landing on one channel in the same hour, or publishing before
 the user has reviewed the set. Work in this order.
 
+## Calling Posty
+
+The steps below use API operation names. For the operations in this table,
+call the MCP tool on the left with a top-level `workspaceId` and a `request`
+object. Set `request.action` to the operation name and put its `path`,
+`query`, `body` and `idempotencyKey` inside `request` when applicable.
+Choose one action per call, even when the action and tool names match.
+
+| MCP tool      | Allowed `request.action` values used here                 |
+| ------------- | --------------------------------------------------------- |
+| `find_posts`  | `list_posts`, `list_calendar_posts`, `list_backlog_posts` |
+| `update_post` | `update_post`                                             |
+| `delete_post` | `delete_post`                                             |
+
+Other operations keep their own tool names and top-level arguments. REST
+calls follow the API reference without the MCP wrapper.
+
 ## 1. Read the calendar first
 
 Call `list_calendar_posts` with the plan's window before proposing anything:

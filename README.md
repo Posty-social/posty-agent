@@ -19,6 +19,22 @@ claude plugin marketplace add Posty-social/posty-agent
 claude plugin install posty@posty-social
 ```
 
+## Updating from version 1
+
+Version 2 groups related operations under shared tools. Refresh your client’s Posty tool catalog and update the four skills together. If you saved calls in an automation, move the operation name into `request.action` for grouped tools. For example, call `find_posts` with the following arguments to list drafts.
+
+```json
+{
+  "workspaceId": "YOUR_WORKSPACE_ID",
+  "request": {
+    "action": "list_posts",
+    "query": { "status": "draft" }
+  }
+}
+```
+
+Standalone tools such as `create_post` still accept their arguments directly. The [tool catalog](https://api.posty.social/mcp/catalog) lists the input format for each tool.
+
 ## Try it
 
 Start with a read-only request.
