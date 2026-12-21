@@ -1,6 +1,16 @@
-# Posty for Claude
+# Posty for Cursor and Claude
 
-Plan a week of social posts, save channel-specific drafts and check what’s waiting for approval without leaving Claude. The plugin connects to [Posty](https://posty.social) through its hosted MCP server and includes four skills that guide Claude through common publishing tasks.
+Plan a week of social posts, save channel-specific drafts and check what’s waiting for approval. The plugin connects to [Posty](https://posty.social) through its hosted MCP server and includes four skills for planning, scheduling, media uploads and approvals.
+
+## Connect in Cursor
+
+If you installed the Posty plugin, sign in to Posty when Cursor prompts you. The plugin includes the MCP server and all four skills.
+
+To use the tools directly from a project checkout, open this repository in Cursor and enable the Posty server from the included [MCP configuration](.mcp.json). Choose one setup to avoid duplicate tools. Sign in with an account that can access the intended workspace.
+
+Try a read-only request before scheduling anything.
+
+> Use the public release notes I provide to draft a launch announcement for each connected Posty channel. Show me the drafts here. Don’t save or publish anything.
 
 ## Install in Claude Code
 
@@ -50,7 +60,7 @@ Then try one of these prompts with a workspace and channel you recognise.
 
 ## Included skills
 
-| Skill | What it helps Claude do |
+| Skill | What it does |
 | --- | --- |
 | [Content planning](skills/posty-content-plan/SKILL.md) | Check a calendar for gaps and space posts across channels and time zones. |
 | [Drafting and scheduling](skills/posty-schedule-post/SKILL.md) | Prepare channel-specific captions and schedule a post for the intended local time. |
@@ -61,11 +71,11 @@ Then try one of these prompts with a workspace and channel you recognise.
 
 The plugin uses your Posty permissions and plan. Saving a draft keeps it unpublished. Submitting or approving a post can schedule it or trigger publication, depending on the workspace settings. Check the workspace, channels and delivery time before confirming a publishing action.
 
-Posty receives the arguments for each tool call and returns the result to your client. File uploads require a client that can send the selected file to a temporary upload URL. If your client can’t do that, upload the file in Posty first and ask Claude to use it from the media library.
+Posty receives the arguments for each tool call and returns the result to your client. File uploads require a client that can send the selected file to a temporary upload URL. If your client can’t do that, upload the file in Posty first and ask your agent to use it from the media library.
 
 ## Other MCP clients
 
-For access to Posty tools without installing the Claude Code plugin, add the remote server at `https://api.posty.social/mcp` and sign in with Posty. See the [MCP setup guide](https://posty.social/mcp) for client-specific instructions.
+For access to Posty tools without installing a plugin, add the remote server at `https://api.posty.social/mcp` and sign in with Posty. See the [MCP setup guide](https://posty.social/mcp) for client-specific instructions.
 
 If Posty is missing from `/mcp`, check `claude plugin list` for `posty@posty-social` and restart Claude Code. If a channel is missing, verify the connected account and workspace in Posty.
 

@@ -1,0 +1,13 @@
+{
+  "name": "posty",
+  "displayName": "Posty Social",
+  "version": "2.0.0",
+  "description": "Turn release notes into social posts, upload media, request approval and schedule posts across your connected Posty channels.",
+  "author": { "name": "Posty Social" },
+  "homepage": "https://posty.social/mcp",
+  "repository": "https://github.com/Posty-social/posty-agent",
+  "license": "LicenseRef-Posty-Agent",
+  "keywords": ["social-media", "scheduling", "content-planning", "approvals", "release-notes", "mcp"],
+  "logo": ".claude-plugin/icon.png",
+  "mcpServers": "./.mcp.json"
+}
